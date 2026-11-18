@@ -1,0 +1,28 @@
+/* See the Tailwind configuration guide for advanced usage
+   https://tailwindcss.com/docs/configuration */
+
+@import "tailwindcss" source(none);
+@import "phoenix-colocated/quick_math/colocated.css";
+@source "../css";
+@source "../js";
+@source "../../lib/quick_math_web";
+/* Required for Tailwind to automatically pick up changes in colocated CSS files in dev */
+@source "../../_build/dev/phoenix-colocated/quick_math/*/";
+
+/* A Tailwind plugin that makes "hero-#{ICON}" classes available.
+   The heroicons installation itself is managed by your mix.exs */
+@plugin "../vendor/heroicons"; /* https://heroicons.com/ */
+
+/* daisyUI Tailwind Plugin. */
+@plugin "daisyui/packages/bundle/daisyui" {
+  themes: false;
+}
+
+
+@theme {
+  --font-space-mono: "Space Mono", monospace;
+  --font-space-grotesk: "Space Grotesk", sans-serif;
+  --font-baloo: "Baloo Bhaijaan 2", sans-serif;
+  --font-agbalumo: "Agbalumo", system-ui;
+  --font-alfa: "Alfa Slab One", serif;
+}
