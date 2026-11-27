@@ -10,29 +10,36 @@ defmodule QuickMathWeb.PageHTML do
 
   def heading(assigns) do
     ~H"""
-    <h1 class="cursor-pointer max-[764px]:text-[2.6rem]/12 text-5xl select-none font-alfa uppercase text-[#8EB9D9] text-shadow-[4px_4px_0_#000000] max-[764px]:text-shadow-[3px_3px_0_#000000] [-webkit-text-stroke:0.1px_#000000] mx-auto w-fit text-center">test your</h1>
-    <h1 class="cursor-pointer max-[764px]:mt-0 mt-3 text-[2.6rem]/12 select-none font-alfa uppercase text-[#8EB9D9] text-shadow-[3px_3px_0_#000000] [-webkit-text-stroke:0.1px_#000000] mx-auto w-min whitespace-nowrap text-center">real-world <span class="max-[764px]:block"></span>math skills</h1>
+    <h1 class="max-[764px]:text-[2.6rem]/12 text-5xl font-alfa uppercase text-[#8EB9D9] hover:text-[#9ad6a1] text-shadow-[4px_4px_0_#000000] max-[764px]:text-shadow-[3px_3px_0_#000000] [-webkit-text-stroke:0.1px_#000000] mx-auto w-fit text-center">test your</h1>
+    <h1 class="max-[764px]:mt-0 mt-3 text-[2.6rem]/12 font-alfa uppercase text-[#8EB9D9] hover:text-[#CBB5E2] text-shadow-[3px_3px_0_#000000] [-webkit-text-stroke:0.1px_#000000] mx-auto w-min whitespace-nowrap text-center">real-world <span class="max-[764px]:block"></span>math skills</h1>
     """
   end
 
 
 
   attr :name, :string, default: "error"
-  attr :tooltip, :string, default: "not done yet"
+  attr :hint, :string, default: "not done yet"
   attr :topic, :string, default: "calculate"
+  attr :bottom_left, :boolean, default: false
+  attr :bottom_right, :boolean, default: false
 
-  def topic_link(assigns) do
+
+  def category(assigns) do
     ~H"""
     <div class="relative group">
-      <a href={"?#{@name}"} class="select-none px-2 bg-black rounded-xs pt-px pb-0.75 relative before:absolute before:h-1.25 before:w-full before:top-full before:left-1/2 before:-translate-x-1/2"><%= @name %></a>
-      <div class={[
-        "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto ease duration-150 transition-opacity",
-        "absolute text-center -translate-x-1/2 left-1/2 mt-1",
-        "font-space-grotesk [-webkit-text-stroke:0.3px_#000000] text-xs border-[1.5px] px-2 pt-0.5 pb-0.75 z-1 w-45 text-black",
-        @topic == "calculate" and "bg-[#B5D0EE]",
-        @topic == "conversion" and "bg-[#9AD6A1]",
-        @topic == "arithmetic" and "bg-[#CBB5E2]",
-    ]}><%= @tooltip %></div>
+      <a href={"quiz?category=#{@name}"} class="block select-none px-2 bg-black rounded-xs py-0.5 relative before:absolute before:h-1.25 before:w-full before:top-full before:left-1/2 before:-translate-x-1/2"><%= @name %></a>
+      <!-- no hint when @topic == "arithmetic" -->
+      <%= if @topic != "arithmetic" do %>
+        <div class={[
+          "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto ease duration-150 transition-opacity",
+          "absolute text-center -translate-x-1/2 left-1/2 mt-1",
+          "font-space-grotesk [-webkit-text-stroke:0.3px_#000000] text-xs border-[1.5px] px-2 pt-0.5 pb-0.75 z-1 w-45 text-black",
+          @bottom_left and "ml-12 text-left",
+          @bottom_right and "-translate-x-[70%] text-right",
+          @topic == "calculate" and "bg-[#CBB5E2]", # B5D0EE
+          @topic == "conversion" and "bg-[#9AD6A1]",
+      ]}><%= @hint %></div>
+      <% end %>
     </div>
     """
   end

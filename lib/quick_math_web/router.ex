@@ -18,6 +18,7 @@ defmodule QuickMathWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    get "/quiz", PageController, :quiz
   end
 
   # Other scopes may use custom stacks.

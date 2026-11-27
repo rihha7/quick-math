@@ -18,11 +18,22 @@
   themes: false;
 }
 
-
 @theme {
   --font-space-mono: "Space Mono", monospace;
   --font-space-grotesk: "Space Grotesk", sans-serif;
   --font-baloo: "Baloo Bhaijaan 2", sans-serif;
   --font-agbalumo: "Agbalumo", system-ui;
   --font-alfa: "Alfa Slab One", serif;
+
+  --animate-loading: loading 5s linear forwards;
+
+
+  @keyframes loading {
+    0% { width: 3%; }
+    40% { width: 30%; }
+    70% { width: 70% }
+    100% { width: 100%; }
+  }
 }
+
+.ease-hover { transition: color 100ms ease, background-color 250ms ease, box-shadow 150ms ease; }

@@ -1,0 +1,62 @@
+<Layouts.flash_group flash={@flash} />
+<main class="flex-1 flex flex-col items-center m-3 font-space-grotesk">
+
+  <section id="quiz-header" class="flex opacity-0 pointer-events-none w-full justify-between items-center tracking-wider font-baloo select-none">
+    <button class="bg-black rounded-[3px] text-white px-3 pt-1 uppercase cursor-pointer">exit</button>
+    <div class="bg-blue-200 border-2 rounded-[3px] px-3 pt-1 uppercase">n/10</div>
+  </section>
+
+
+  <dialog id="exit-dialog" class="hidden">
+  </dialog>
+
+
+  <section id="instructions" class="space-y-13 text-center my-auto pt-10">
+    <div class="text-xl space-y-1">
+      <p class="mb-3"><u class="underline-offset-3 decoration-1 decoration-double">10 timed questions</u></p>
+      <p>try to type your answer as fast as possible.</p>
+      <p>conversion rates are provided in the bottom left - if necessary</p>
+      <p class="mt-6 [-webkit-text-stroke:0.4px_black] selection:[-webkit-text-stroke-color:white]">press the <u class="underline-offset-2 decoration-1 decoration-wavy">Left</u> and <u class="underline-offset-2 decoration-1 decoration-wavy">Right</u> arrow keys to switch between inputs</p>
+      <p class="[-webkit-text-stroke:0.4px_black] selection:[-webkit-text-stroke-color:white]">press <u class="underline-offset-2 decoration-1 decoration-wavy">Enter</u> to submit and navigate to the next question</p>
+    </div>
+
+    <div class="border-2 rounded-full p-1 mx-auto w-100"> 
+      <div class="bg-black rounded-full h-3 w-1/2 animate-loading"></div>
+    </div>
+  </section>
+
+
+
+
+  <section id="quiz" class="border flex-1 w-full flex flex-col items-center justify-center text-center hidden pointer-events-none">
+    <h2 id="question-number" class="font-alfa font-normal text-3xl tracking-widest mb-3">Q1</h2>
+    <h4 id="question" class="text-2xl">Lorem ipsum dolor sit amet, consectetur adipiscing elit?</h4>
+    <h5 id="question-info" class="text-lg">Ut enim ad minim veniam, quis nostrud exercitation ullamco.</h5>
+
+    <div class="mt-7 flex space-x-4">
+      <div class="flex items-center relative border">
+        <input type="text" class="font-space-mono border-[1.5px] bg-[#dae7f7] tracking-wider p-2 text-xl w-25 shadow-[3px_3px_black] rounded-xs focus:outline-none text-center" maxlength="6" value="$" />
+        <span class="font-baloo absolute top-full left-1/2 -translate-x-1/2 mt-2">label1</span>
+      </div>
+
+      <div class="flex items-center relative border">
+        <input type="text" class="font-space-mono border-[1.5px] bg-[#dae7f7] tracking-wider p-2 text-xl w-25 shadow-[3px_3px_black] rounded-xs focus:outline-none text-center" maxlength="6" value="$" />
+        <span class="font-baloo absolute top-full left-1/2 -translate-x-1/2 mt-2">label2</span>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="quiz-footer" class="mt-auto w-full flex justify-between text-sm tracking-widest items-center">
+    <!-- left -->
+    <div id="timer" class="mt-1 flex items-center space-x-1.5 animate-pulse">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+      <p class="">00:00:00</p> <!-- only starts when timer done -->
+    </div>
+
+    <!-- right -->
+    <div id="category-instruction" class="hidden pointer-events-none">concise instruction here</div>
+    <div id="category" class="bg-black text-white rounded-full pt-0.5 pb-px pr-2.5 text-[0.8rem] pl-3 uppercase">param</div>
+  </section>
+</main>
+

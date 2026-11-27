@@ -1,6 +1,6 @@
 <Layouts.flash_group flash={@flash} />
 <main class="p-3 flex-1 flex flex-col items-center justify-center">
-  <section class="mb-8 mt-10 relative border-[1.5px] bg-[#B5D0EE] rounded-sm shadow-[5px_5px_0_#000000] pt-5 max-[764px]:pt-3.5 pb-2.75 px-6">
+  <section class="mb-8 mt-10 relative border-[1.5px] bg-[#B5D0EE] rounded-sm shadow-[5px_5px_0_#000000] pt-5 max-[764px]:pt-3.5 pb-2.75 px-6 select-none">
     <span class="max-[764px]:hidden absolute top-8.25 left-42 text-gray-700 color-[#8EB9D9] text-xl">✦</span>
     <span class="max-[764px]:hidden absolute top-8 right-41 text-gray-700 color-[#8EB9D9] text-xl">✦</span>
     <.heading /> 
@@ -10,33 +10,40 @@
   <div class="mb-6 border-[1.5px] bg-[#9ad6a1] px-4 pt-1 rounded-full shadow-[1px_2.5px_0_#000000] bg-[repeating-linear-gradient(50deg,#bfe3ba_0px,#bfe3ba_4px,transparent_4px,transparent_10px)]">A daily workout for your everyday math skills.</div>
 
 
-  <section class="p-2 text-white max-[600px]:text-[0.81rem] text-sm font-space-grotesk flex flex-col items-center justify-center space-y-3">
+  <section class="py-2 text-white max-[600px]:text-[0.81rem] text-sm font-space-grotesk flex flex-col items-center justify-center space-y-3">
     <div class="flex gap-x-2 items-center">
-      <.topic_link name="age" topic="calculate" tooltip="given a date, return the current age (in years)" />
-      <.topic_link name="dates" topic="calculate" />
-      <.topic_link name="duration" topic="calculate" />
-      <.topic_link name="change" topic="calculate" />
-      <.topic_link name="discount" topic="calculate" />
+      <.category name="age" topic="calculate" hint="given a date, return the current age (in years)" />
+      <.category name="dates" topic="calculate" hint="return the number of weeks & days between 2 dates" />
+      <.category name="duration" topic="calculate" hint="return the hours & minutes between 2 time-stamps" />
+      <.category name="change" topic="calculate" hint="return the remaining balance" />
+      <.category name="discount" topic="calculate" hint="calculate the price after applying a discount" />
     </div>
 
 
 
     <div class="flex gap-x-2 items-center">
-      <.topic_link name="numerals" topic="conversion" />
-      <.topic_link name="temp" topic="conversion" />
-      <.topic_link name="currency" topic="conversion" />
-      <.topic_link name="speed" topic="conversion" tooltip="how fast can you convert between km/h and mph?" />
-      <.topic_link name="weight" topic="conversion" />
+      <.category name="numerals" topic="conversion" hint="how fast can you convert between bases 2, 10 and 16?" />
+      <.category name="temp" topic="conversion" hint="how quickly can you convert between celcius, and fahrenheit?" />
+      <.category name="currency" topic="conversion" hint="how quickly can you convert between €, £, and $?" />
+      <.category name="speed" topic="conversion" hint="how fast can you convert between km/h and mph?" />
+      <.category name="weight" topic="conversion" hint="how fast can you convert between kg and lb (pounds)?" />
     </div>
 
 
 
     <div class="flex gap-x-2 items-center">
-      <.topic_link name="addition" topic="arithmetic" />
-      <.topic_link name="subtraction" topic="arithmetic" tooltip="given 2 numbers, find the difference" />
-      <.topic_link name="division" topic="arithmetic" />
-      <.topic_link name="multiplication" topic="arithmetic" />
-      <.topic_link name="exponents" topic="arithmetic" />
+      <.category name="addition" bottom_left topic="arithmetic" />
+      <.category name="subtraction" topic="arithmetic" />
+      <.category name="division" topic="arithmetic" />
+      <.category name="multiplication" topic="arithmetic" />
+      <.category name="exponents" bottom_right topic="arithmetic" />
     </div>
   </section>
 </main>
+
+
+<footer class="flex justify-between items-center px-3 pb-2 font-semibold -mt-4">
+  <div class="cursor-not-allowed border-[1.5px] shadow-[2px_2px_black] pt-0.75 pl-3 pr-2.75 bg-white/50 select-none ease-hover hover:shadow-[3.2px_3.2px_#172554] hover:bg-white relative
+  after:content-['coming_soon'] after:absolute after:left-full after:whitespace-nowrap after:bg-black/70 after:text-white after:text-sm after:px-2 after:pt-px after:ml-3 after:mt-px after:rounded-xs after:hidden hover:after:inline">cheatsheet</div>
+  <div class="underline decoration-wavy underline-offset-[2.5px] cursor-default text-blue-950 decoration-black hover:decoration-blue-950 hover:text-black ease-hover">completed:<time datetime="" class="select-all"> DD/MM/YYYY</time></div>
+</footer>
