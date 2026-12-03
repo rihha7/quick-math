@@ -10,11 +10,14 @@ defmodule QuickMathWeb.PageHTML do
 
   def heading(assigns) do
     ~H"""
-    <h1 class="max-[764px]:text-[2.6rem]/12 text-5xl font-alfa uppercase text-[#8EB9D9] hover:text-[#9ad6a1] text-shadow-[4px_4px_0_#000000] max-[764px]:text-shadow-[3px_3px_0_#000000] [-webkit-text-stroke:0.1px_#000000] mx-auto w-fit text-center">test your</h1>
-    <h1 class="max-[764px]:mt-0 mt-3 text-[2.6rem]/12 font-alfa uppercase text-[#8EB9D9] hover:text-[#CBB5E2] text-shadow-[3px_3px_0_#000000] [-webkit-text-stroke:0.1px_#000000] mx-auto w-min whitespace-nowrap text-center">real-world <span class="max-[764px]:block"></span>math skills</h1>
+    <section class="mb-8 mt-10 relative border-[1.5px] bg-[#B5D0EE] rounded-sm shadow-[5px_5px_0_#000000] pt-5 max-[764px]:pt-3.5 pb-2.75 px-6 select-none">
+      <span class="max-[764px]:hidden absolute top-8.25 left-42 text-gray-700 color-[#8EB9D9] text-xl">✦</span>
+      <span class="max-[764px]:hidden absolute top-8 right-41 text-gray-700 color-[#8EB9D9] text-xl">✦</span>
+      <h1 class="max-[764px]:text-[2.6rem]/12 text-5xl font-alfa uppercase text-[#8EB9D9] hover:text-[#9ad6a1] text-shadow-[4px_4px_0_#000000] max-[764px]:text-shadow-[3px_3px_0_#000000] [-webkit-text-stroke:0.1px_#000000] mx-auto w-fit text-center">test your</h1>
+      <h1 class="max-[764px]:mt-0 mt-3 text-[2.6rem]/12 font-alfa uppercase text-[#8EB9D9] hover:text-[#CBB5E2] text-shadow-[3px_3px_0_#000000] [-webkit-text-stroke:0.1px_#000000] mx-auto w-min whitespace-nowrap text-center">real-world <span class="max-[764px]:block"></span>math skills</h1>
+    </section>
     """
   end
-
 
 
   attr :name, :string, default: "error"
@@ -22,7 +25,6 @@ defmodule QuickMathWeb.PageHTML do
   attr :topic, :string, default: "calculate"
   attr :bottom_left, :boolean, default: false
   attr :bottom_right, :boolean, default: false
-
 
   def category(assigns) do
     ~H"""
@@ -36,11 +38,26 @@ defmodule QuickMathWeb.PageHTML do
           "font-space-grotesk [-webkit-text-stroke:0.3px_#000000] text-xs border-[1.5px] px-2 pt-0.5 pb-0.75 z-1 w-45 text-black",
           @bottom_left and "ml-12 text-left",
           @bottom_right and "-translate-x-[70%] text-right",
-          @topic == "calculate" and "bg-[#CBB5E2]", # B5D0EE
+          @topic == "calculate" and "bg-[#CBB5E2]",
           @topic == "conversion" and "bg-[#9AD6A1]",
       ]}><%= @hint %></div>
       <% end %>
     </div>
+    """
+  end
+
+
+  def cheatsheet_btn(assigns) do
+    ~H"""
+    <div class="cursor-not-allowed border-[1.5px] shadow-[2px_2px_black] pt-0.75 pl-3 pr-2.75 bg-white/50 select-none ease-hover hover:shadow-[3.2px_3.2px_#172554] hover:bg-white relative
+    after:content-['coming_soon'] after:absolute after:left-full after:whitespace-nowrap after:bg-black/70 after:text-white after:text-sm after:px-2 after:pt-px after:ml-3 after:mt-px after:rounded-xs after:hidden hover:after:inline">cheatsheet</div>
+    """
+  end
+
+
+  def date_of_completion(assigns) do
+    ~H"""
+    <div class="underline decoration-wavy underline-offset-[2.5px] cursor-default text-blue-950 decoration-black hover:decoration-blue-950 hover:text-black ease-hover">completed:<time datetime="" class="select-all"> DD/MM/YYYY</time></div>
     """
   end
 end

@@ -8,4 +8,8 @@ defmodule QuickMathWeb.PageController do
   def quiz(conn, _params) do
     render(conn, :quiz)
   end
+
+  def results(conn, _params) do
+    render(conn, :results)
+  end
 end

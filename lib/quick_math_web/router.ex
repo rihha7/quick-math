@@ -19,6 +19,7 @@ defmodule QuickMathWeb.Router do
 
     get "/", PageController, :home
     get "/quiz", PageController, :quiz
+    get "/results", PageController, :results
   end
 
   # Other scopes may use custom stacks.

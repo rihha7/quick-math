@@ -87,6 +87,11 @@ defmodule QuickMathWeb do
       # Core UI components
       import QuickMathWeb.CoreComponents
 
+      # Instructions components
+      import QuickMathWeb.InstructionsComponents
+      # Icon components
+      import QuickMathWeb.IconComponents
+
       # Common modules used in templates
       alias Phoenix.LiveView.JS
       alias QuickMathWeb.Layouts

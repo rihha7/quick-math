@@ -84,3 +84,4 @@ if (process.env.NODE_ENV === "development") {
 
 
 import './format-quiz'
+import './format-results'
