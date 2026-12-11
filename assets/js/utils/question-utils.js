@@ -9,7 +9,8 @@ const questionInfo = document.getElementById("question-info");
 const answerLabel = document.getElementById("input-label");
 export const question = document.getElementById("question");
 export const answerInput = document.querySelector("input[type='text']");
-export const correctAnswer = document.getElementById("correct-answer"); 
+export const correctAnswer = document.getElementById("correct-answer");
+const instruction = document.getElementById("category-instruction");
 
 let expected;
 
@@ -64,6 +65,7 @@ export const generateQuestion = questionNum => {
     /* 5rd dec 1977 --> 30th nov 2026 (dec >= nov && 5 ) === 1 year, not 2. Don't -1 if on birthday. */
 
     question.textContent = `How old would I be if i was born on the ${getOrdinal(birthDate)} ${months[birthMonth]} ${birthYear}?`;
+    instruction.textContent = `calculate my age!`;
     correctAnswer.textContent = `I would be ${expected} years old!`;
   }
 

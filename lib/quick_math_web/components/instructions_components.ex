@@ -6,7 +6,7 @@ defmodule QuickMathWeb.InstructionsComponents do
 
   def instructions_component(assigns) do
     ~H"""
-    <section id="instructions" class="font-baloo text-[1.2rem] my-auto pt-20">
+    <section id="instructions" class="font-baloo text-[1.2rem] max-[645px]:text-[1rem] my-auto pt-20">
       <div class="rounded-xl pt-3 pb-4 px-7 bg-[#B5D0EE] border-[1.5px] relative">
         <.speech_bubble_tail />
 
@@ -17,14 +17,14 @@ defmodule QuickMathWeb.InstructionsComponents do
           <p>type your answer as fast as possible!</p>
         </div>
 
-        <div class="flex items-center space-x-2.5">
+        <div class="flex items-center space-x-2.5 mt-px mb-0.5">
           <.warning_icon />
           <p>additional info is provided below each question...</p>
         </div>
 
         <div class="flex items-center space-x-2.5">
           <.checkmark_icon />
-          <p>press <mark class="px-2.25 inline-block h-7.5 rounded-sm -mx-px bg-white/40 border-2 border-black/50 [-webkit-text-stroke:0.2px_black] selection:[-webkit-text-color:white] select-none">Enter</mark> to submit and navigate to the next question!</p>
+          <p class="leading-4 flex items-center gap-x-1.5 max-[645px]:gap-x-1">press <mark class="px-1.5 pb-0.75 -mt-px rounded-xs font-space-mono max-[645px]:text-[0.9rem] text-[0.95rem] bg-black/70 text-white">enter</mark> to submit!</p>
         </div>
       </div>
 

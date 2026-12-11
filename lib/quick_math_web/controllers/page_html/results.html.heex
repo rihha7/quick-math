@@ -1,11 +1,38 @@
 <Layouts.flash_group flash={@flash} />
-<main class="flex-1 flex flex-col items-center m-3 font-space-grotesk">
+<main class="flex-1 flex flex-col m-3 font-space-grotesk">
   <section class="flex w-full justify-between items-center tracking-wider font-baloo select-none uppercase">
-    <button class="cursor-pointer border-2 border-black bg-black text-white hover:bg-blue-200 hover:text-black rounded-[3px] px-3 pt-0.75 ease-hover">share</button>
+    <a href="javascript:window.print()" class="cursor-pointer border-2 border-black bg-black text-white hover:bg-blue-200 hover:text-black rounded-[3px] px-3 pt-0.75 ease-hover">print</a>
 
     <div class="flex space-x-2 items-center">
       <.home_icon />
-      <div class="cursor-pointer hover:from-black hover:to-black hover:text-green-300 border-black bg-linear-to-br from-green-300 to-blue-300 border-2 rounded-[3px] pl-1.25 pr-3 hover:pl-2.25 hover:pr-2.5 pt-0.75 uppercase ease-hover flex items-center group duration-175"><.arrow_right_icon />Play again!</div>
+      <a id="replay-link" class="cursor-pointer hover:from-black hover:to-black hover:text-green-300 border-black bg-linear-to-br from-green-300 to-blue-300 border-2 rounded-[3px] pl-1.25 pr-3 hover:pl-2.25 hover:pr-2.5 pt-0.75 uppercase ease-hover flex items-center group duration-175"><.arrow_right_icon />Play again!</a>
     </div>
+  </section>
+
+
+
+  <section id="quiz-results" class="flex-1 flex flex-col justify-center items-center">
+    <section class="mb-3">
+      <div class="flex flex-col items-center">
+        <h1 class="text-xl border-[1.5px] shadow-[1px_2px_0_black] rounded-full bg-blue-200 pt-1 pr-3 pl-3.5 font-baloo mb-2">score: <span id="quiz-score"></span></h1>
+        <div class="[-webkit-text-stroke:0.4px_black] selection:[-webkit-text-stroke-color:white] flex flex-col items-center">
+        <h1 id="quiz-percentage" class="-mb-0.5"></h1>
+        <h1><u class="underline-offset-2 decoration-wavy decoration-black/50">average time</u>: <span id="average-time"></span>!</h1>
+        </div>
+      </div>
+    </section>
+
+    <section id="answers-wrapper" class="grid grid-cols-2 gap-2">
+      <template id="result-template">
+        <div class="border-[1.5px] px-3 py-1.5 bg-blue-200 shadow-[2.5px_2.5px_0_black]">
+          <p class="font-baloo leading-4.5"><u id="question-number" class=""></u>. <span id="question"></span></p>
+          <div class="flex items-center text-xs tracking-wider space-x-1.5 mt-0.5 ml-7 [-webkit-text-stroke:0.3px_black] selection:[-webkit-text-stroke-color:white]">
+            <p id="incorrect-answer" title="your answer" class="hidden pointer-events-none px-1 border-[1.5px] bg-[#efa6a6] shadow-[1.5px_1.5px_0_black]"></p>
+            <p id="expected-answer" class="px-1 border-[1.5px] bg-green-300/80 shadow-[1.5px_1.5px_0_black]"></p>
+            <p id="time" class="px-1.5 border-[1.5px] bg-linear-to-br from-blue-300 to-purple-300 shadow-[1.5px_1.5px_0_black]"></p>
+          </div>
+        </div>
+      </template>
+    </section>
   </section>
 </main>

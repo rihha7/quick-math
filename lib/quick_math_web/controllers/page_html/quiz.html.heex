@@ -2,18 +2,25 @@
 <main class="flex-1 flex flex-col items-center m-3 font-space-grotesk">
 
   <section id="quiz-header" class="flex opacity-0 pointer-events-none w-full justify-between items-center tracking-wider font-baloo select-none">
-    <button class="bg-black rounded-[3px] text-white px-3 pt-1 uppercase cursor-pointer">exit</button>
+    <button onclick="document.getElementById('dialog').showModal(); document.getElementById('close-dialog').focus()" class="bg-black block rounded-[3px] text-white px-3 pb-3 pt-4 uppercase cursor-pointer leading-0">exit</button>
     <div id="question-count" class="bg-blue-200 border-2 rounded-[3px] px-3 pt-1 uppercase">n/10</div>
 
-    <dialog id="exit-dialog" class="hidden">
+    <dialog id="dialog" class="border-[1.5px] shadow-[3.5px_3.5px_0_black] w-110 h-39 z-1 top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 bg-blue-200 backdrop:backdrop-blur-[1.5px]">
+      <div class="flex flex-col border items-center justify-center space-y-4 h-full">
+        <h3 class="text-xl">are you sure you want to leave?</h3>
+        <div class="flex items-center space-x-8 w-fit mx-auto">
+          <a href="/" class="px-3 ease-hover hover:shadow-none hover:bg-black hover:text-white shadow-[2px_2px_0_black] pb-px pt-0.5 border-black border-[1.5px] focus:underline bg-red-200">yes</a>
+          <button id="close-dialog" onclick="document.getElementById('dialog').close();" class="cursor-pointer px-3 ease-hover hover:shadow-none hover:bg-black hover:text-white shadow-[2px_2px_0_black] pb-px pt-0.5 border-black border-[1.5px] focus:underline bg-green-300">no</button>
+        </div>
+      </div>
     </dialog>
   </section>
 
   <.instructions_component />
 
-  <section id="quiz" class="hidden pointer-events-none flex-1 w-full flex-col items-center justify-center text-center -mt-4">
+  <section id="quiz" class="hidden pointer-events-none flex-1 w-full flex-col items-center justify-center text-center pb-4">
     <div>
-      <h2 id="question-number" class="font-alfa font-normal text-3xl tracking-widest mb-3 underline decoration-wavy underline-offset-6 decoration-2">Qn</h2>
+      <h2 id="question-number" class="font-alfa font-normal text-3xl tracking-widest mb-3 underline decoration-wavy underline-offset-5 decoration-2 decoration-black text-blue-200 [-webkit-text-stroke:1.8px_black]">Qn</h2>
       <h4 id="question" class="font-agbalumo text-light text-3xl mx-6 mb-3.25"></h4>
       <h5 id="question-info" class="font-space-grotesk [-webkit-text-stroke:0.4px_#4a5565] text-[#4a5565] select-none tracking-wider text-[0.85rem] uppercase border-[1.5px] mx-auto w-fit pt-[1.5px] pb-[0.5px] px-2 bg-[#B5D0EE] rounded-xs"></h5>
     </div>
@@ -37,7 +44,7 @@
     </div>
 
     <!-- right -->
-    <div id="category-instruction" class="hidden pointer-events-none">concise instruction here</div>
+    <div id="category-instruction" class="hidden pointer-events-none"></div>
     <div id="category" class="bg-black text-white rounded-xs pt-0.5 pb-px text-[0.8rem] px-2 uppercase">param</div>
   </section>
 </main>

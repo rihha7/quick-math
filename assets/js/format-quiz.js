@@ -6,6 +6,7 @@ import { endTimer, timeToString } from "./utils/timer-utils";
   window.addEventListener("DOMContentLoaded", () => {
     const params = new URLSearchParams(window.location.search);
     const paramsSize = params.size;
+    const dialog = document.getElementById("dialog");
 
     if (window.location.pathname === "/") {
       if (paramsSize !== 0) window.location.href = "/";
@@ -47,7 +48,13 @@ import { endTimer, timeToString } from "./utils/timer-utils";
         quiz.classList.add("flex");
         categoryInfo.classList.remove("hidden", "pointer-events-none");
         timerWrapper.classList.remove("animate-pulse");
-        footerTopic.classList.add("hidden", "pointer-events-none");
+        footerTopic.classList.add("hidden", "pointer-events-none"); 
+
+        dialog.addEventListener("click", e => {
+          if (e.target === dialog) dialog.close()
+        });
+        
+
 
         // generate the question for `quizWrapper`
         expected = generateQuestion(qNum);
@@ -82,11 +89,11 @@ import { endTimer, timeToString } from "./utils/timer-utils";
                 if (qNum <= 10) {
                   expected = generateQuestion(qNum);
                 } else {
+                  sessionStorage.setItem("param", params.get("category"));
                   sessionStorage.setItem("quiz-data", JSON.stringify(quizData));
                   window.location.href = "/results";
                 }
               }, 1000);
-
             }
           }, {once: true})
         });
