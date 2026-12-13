@@ -35,7 +35,7 @@ defmodule QuickMathWeb.PageHTML do
         <div class={[
           "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto ease duration-150 transition-opacity",
           "absolute text-center -translate-x-1/2 left-1/2 mt-1",
-          "font-space-grotesk [-webkit-text-stroke:0.3px_#000000] text-xs border-[1.5px] px-2 pt-0.5 pb-0.75 z-1 w-45 text-black",
+          "font-space-grotesk [-webkit-text-stroke:0.3px_#000000] selection:[-webkit-text-stroke:0.3px_white] text-xs border-[1.5px] px-2 pt-0.5 pb-0.75 z-1 w-45 text-black",
           @bottom_left and "ml-12 text-left",
           @bottom_right and "-translate-x-[70%] text-right",
           @topic == "calculate" and "bg-[#CBB5E2]",
@@ -50,14 +50,14 @@ defmodule QuickMathWeb.PageHTML do
   def cheatsheet_btn(assigns) do
     ~H"""
     <div class="cursor-not-allowed border-[1.5px] shadow-[2px_2px_black] pt-0.75 pl-3 pr-2.75 bg-white/50 select-none ease-hover hover:shadow-[3.2px_3.2px_#172554] hover:bg-white relative
-    after:content-['coming_soon'] after:absolute after:left-full after:whitespace-nowrap after:bg-black/70 after:text-white after:text-sm after:px-2 after:pt-px after:ml-3 after:mt-px after:rounded-xs after:hidden hover:after:inline">cheatsheet</div>
+    after:content-['coming_soon'] after:absolute after:left-full after:whitespace-nowrap after:bg-black/70 after:text-white after:text-sm after:px-2 after:pt-px after:ml-3 after:mt-0.5 after:rounded-xs after:hidden hover:after:inline">cheatsheet</div>
     """
   end
 
 
   def date_of_completion(assigns) do
     ~H"""
-    <div class="underline decoration-wavy underline-offset-[2.5px] cursor-default text-blue-950 decoration-black hover:decoration-blue-950 hover:text-black ease-hover">completed:<time datetime="" class="select-all"> DD/MM/YYYY</time></div>
+    <div class="underline decoration-wavy underline-offset-[2.5px] cursor-default text-blue-950 decoration-black hover:decoration-blue-950 hover:text-black ease-hover select-none">completed:<time datetime="" class="select-all"> DD/MM/YYYY</time></div>
     """
   end
 end

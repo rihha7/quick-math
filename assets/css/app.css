@@ -27,7 +27,6 @@
 
   --animate-loading: loading 5s linear forwards;
 
-
   @keyframes loading {
     0% { width: 3%; }
     40% { width: 30%; }
@@ -37,7 +36,6 @@
 }
 
 .ease-hover { transition: color 100ms ease, background-color 250ms ease, box-shadow 150ms ease, opacity 150ms ease; }
-
 
 @page {
   size: A5 landscape;

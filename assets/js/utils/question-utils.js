@@ -1,4 +1,4 @@
-import { startTimer } from "./timer-utils";
+import { startTimer, timeToString } from "./timer-utils";
 
 const params = new URLSearchParams(window.location.search); 
 const category = params.get("category");
@@ -39,6 +39,37 @@ export const generateQuestion = questionNum => {
 
   questionCount.textContent = `${questionNum}/10`;
   questionNo.textContent = `Q${questionNum}`;
+
+  if (category === "duration") {
+    questionInfo.textContent = "expected time in minutes ≥ 1 (24-hour format)";
+    answerInput.placeholder = "00:00";
+    answerInput.setAttribute("maxlength", "5");
+    answerLabel.textContent = "HH:MM";
+    const [hoursStart, minutesStart] = [generateRandNo(23), generateRandNo(59)];
+    let [hoursEnd, minutesEnd] = [generateRandNo(23), generateRandNo(59)];
+
+    while (hoursStart === hoursEnd && minutesStart === minutesEnd) {
+      [hoursEnd, minutesEnd] = [generateRandNo(23), generateRandNo(59)];
+    }
+
+    let expectedHours = (hoursEnd >= hoursStart) ? hoursEnd - hoursStart : 24 - (hoursStart - hoursEnd);
+    let expectedMinutes;
+    if (minutesEnd >= minutesStart) {
+      expectedMinutes = minutesEnd - minutesStart;
+    } else {
+      expectedHours = (expectedHours - 1 + 24) % 24;
+      expectedMinutes = 60 - (minutesStart - minutesEnd);
+    }
+
+    const expected = timeToString(expectedMinutes, expectedHours);
+
+    question.textContent = `What is the duration between ${timeToString(minutesStart, hoursStart)} and ${timeToString(minutesEnd, hoursEnd)}?`;
+    instruction.textContent = "enter the duration in HH:MM";
+    correctAnswer.textContent = `It would be ${expectedHours === 0 ? "" : expectedHours + (expectedHours > 1 ? " hours" : " hour")}${expectedMinutes === 0 ? "" : (expectedHours === 0 ? "" : " and ") + expectedMinutes + (expectedMinutes > 1 ? " minutes" : " minute")}!`;
+
+    return expected;    
+  }
+
 
   if (category === "age") {
     questionInfo.textContent = "expected age ≥ 1";

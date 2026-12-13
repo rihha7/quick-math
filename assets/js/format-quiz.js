@@ -23,7 +23,8 @@ import { endTimer, timeToString } from "./utils/timer-utils";
       const header = document.getElementById("quiz-header");
       const quiz = document.getElementById("quiz");
 
-      footerTopic.textContent = params.get("category");
+      const category = params.get("category");
+      footerTopic.textContent = category;
 
       console.log(instructions)
 
@@ -41,7 +42,7 @@ import { endTimer, timeToString } from "./utils/timer-utils";
       let expected;
 
       setTimeout(() => {
-        // remove the instructions and reveal the quiz question layout
+        // removes the instructions and reveal the quiz question layout
         instructions.classList.add("hidden", "pointer-events-none");
         header.classList.remove("opacity-0", "pointer-events-none");
         quiz.classList.remove("hidden", "pointer-events-none");
@@ -54,28 +55,40 @@ import { endTimer, timeToString } from "./utils/timer-utils";
           if (e.target === dialog) dialog.close()
         });
         
-
-
         // generate the question for `quizWrapper`
         expected = generateQuestion(qNum);
-        
+
         // if user presses enter oninput, accept & evaluate if the input contains digits
         answerInput.addEventListener("input", e => {
           const value = e.currentTarget.value;
-          e.currentTarget.value = value.replace(/\D/g, "");
+          if (category === "duration") {
+            let currentValue = value.replace(/[^\d:]/g, "");
+
+            if (currentValue.at(-1) === ":" && currentValue.match(/:/g)?.length > 1) currentValue = currentValue.replace(/:$/g, "");
+
+            e.currentTarget.value = currentValue;
+          } else {
+            e.currentTarget.value = value.replace(/\D/g, "");
+          }
 
           answerInput.addEventListener("keydown", e => {
-            if (e.key === "Enter" && value) {
+            if (e.key === "Enter" && value && (category !== "duration" || (!(value.length > 2) || value.includes(":")))) {
+              const got = (category === "duration")
+                ? value.includes(":")
+                  ? value.split(":").map(t => t.padStart(2, "0")).join(":").slice(0, 5)
+                  : value.padStart(5, "00:00").slice(0, 5)
+                : +value;
+
               const [seconds, minutes] = endTimer();
               console.log(timeToString(seconds, minutes));
 
               answerInput.setAttribute("disabled", "true");
               answerInput.classList.add("cursor-not-allowed");
 
-              quizData[qNum - 1] = {number: qNum++, question: question.textContent, expected: expected, got: value, answer: +value === expected, seconds: seconds, minutes: minutes, time: timeToString(seconds, minutes)}
+              quizData[qNum - 1] = {number: qNum++, question: question.textContent, expected: expected, got: got, answer: got === expected, seconds: seconds, minutes: minutes, time: timeToString(seconds, minutes)}
 
-              // give color feedback (green/red), and reveal correct answer if incorrect
-              if (+value === expected) {
+              // color feedback (green/red), reveals correct answer if incorrect
+              if (got === expected) {
                 answerInput.classList.remove("bg-[#dae7f7]");
                 answerInput.classList.add("bg-[#9ad6a1]");
               } else {
@@ -84,12 +97,12 @@ import { endTimer, timeToString } from "./utils/timer-utils";
                 correctAnswer.classList.remove("hidden");
               }
 
-              // generate the next question, or navigate to "/results"
+              // generates the next question, or navigates to "/results"
               setTimeout(() => {
                 if (qNum <= 10) {
                   expected = generateQuestion(qNum);
                 } else {
-                  sessionStorage.setItem("param", params.get("category"));
+                  sessionStorage.setItem("param", category);
                   sessionStorage.setItem("quiz-data", JSON.stringify(quizData));
                   window.location.href = "/results";
                 }
