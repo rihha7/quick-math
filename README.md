@@ -1,13 +1,18 @@
 # QuickMath
 
-To start your Phoenix server:
+A simple Phoenix web application game where users can improve their mental maths skills.</br>Users can select any of the available quiz topics, read a short overview, and answer 10 timed quiz questions as fast as possible.</br>Upon completion, a quiz results page is shown, displaying their score out of 10, percentage score, and average response time. A breakdown of each question, its correct answer, and the time taken to answer is also provided.
 
-* Run `mix setup` to install and setup dependencies
-* Start Phoenix endpoint with `mix phx.server` or inside IEx with `iex -S mix phx.server`
+## Requirements
+- `Elixir`
+- `Phoenix`
+- `Erlang/OTP`
 
-Now you can visit [`localhost:4000`](http://localhost:4000) from your browser.
+## Installation / Setup
+- Clone the repository.
+- Run `mix setup` to install and setup dependencies.
+- Start Phoenix endpoint with `mix phx.server` or inside IEx with `iex -S mix phx.server`.
 
-Ready to run in production? Please [check our deployment guides](https://phoenix.hexdocs.pm/deployment.html).
+> Now you can visit [`localhost:4000`](http://localhost:4000) from your browser.
 
 ## Learn more
 

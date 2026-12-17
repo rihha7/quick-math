@@ -17,7 +17,7 @@ defmodule QuickMathWeb do
   those modules here.
   """
 
-  def static_paths, do: ~w(assets fonts images favicon.ico robots.txt)
+  def static_paths, do: ~w(assets)
 
   def router do
     quote do
@@ -39,8 +39,6 @@ defmodule QuickMathWeb do
   def controller do
     quote do
       use Phoenix.Controller, formats: [:html, :json]
-
-      use Gettext, backend: QuickMathWeb.Gettext
 
       import Plug.Conn
 
@@ -79,9 +77,6 @@ defmodule QuickMathWeb do
 
   defp html_helpers do
     quote do
-      # Translation
-      use Gettext, backend: QuickMathWeb.Gettext
-
       # HTML escaping functionality
       import Phoenix.HTML
       # Core UI components
@@ -91,6 +86,8 @@ defmodule QuickMathWeb do
       import QuickMathWeb.InstructionsComponents
       # Icon components
       import QuickMathWeb.IconComponents
+      # Quiz components
+      import QuickMathWeb.QuizComponents
 
       # Common modules used in templates
       alias Phoenix.LiveView.JS

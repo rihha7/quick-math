@@ -23,24 +23,30 @@ defmodule QuickMathWeb.PageHTML do
   attr :name, :string, default: "error"
   attr :hint, :string, default: "not done yet"
   attr :topic, :string, default: "calculate"
+  attr :coming_soon, :boolean, default: false
   attr :bottom_left, :boolean, default: false
   attr :bottom_right, :boolean, default: false
 
   def category(assigns) do
     ~H"""
     <div class="relative group">
-      <a href={"quiz?category=#{@name}"} class="block select-none px-2 bg-black rounded-xs py-0.5 relative before:absolute before:h-1.25 before:w-full before:top-full before:left-1/2 before:-translate-x-1/2"><%= @name %></a>
-      <!-- no hint when @topic == "arithmetic" -->
-      <%= if @topic != "arithmetic" do %>
+      <a href={!@coming_soon and "quiz?category=#{@name}"} class={"#{@coming_soon and "cursor-not-allowed"} block select-none px-2 bg-black rounded-xs py-0.5 relative before:absolute before:h-1.25 before:w-full before:top-full before:left-1/2 before:-translate-x-1/2"}><%= @name %></a>
+      <%= if !@coming_soon do %>
         <div class={[
           "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto ease duration-150 transition-opacity",
           "absolute text-center -translate-x-1/2 left-1/2 mt-1",
           "font-space-grotesk [-webkit-text-stroke:0.3px_#000000] selection:[-webkit-text-stroke:0.3px_white] text-xs border-[1.5px] px-2 pt-0.5 pb-0.75 z-1 w-45 text-black",
-          @bottom_left and "ml-12 text-left",
-          @bottom_right and "-translate-x-[70%] text-right",
+          @bottom_left and "w-40 max-[640px]:ml-12",
+          @bottom_right and "max-[640px]:-translate-x-[70%]",
           @topic == "calculate" and "bg-[#CBB5E2]",
           @topic == "conversion" and "bg-[#9AD6A1]",
-      ]}><%= @hint %></div>
+          @topic == "arithmetic" and "bg-[#e7c2b9]",
+        ]}><%= @hint %></div>
+      <% else %>
+        <div class={["opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto [-webkit-text-stroke:0.3px_black]",
+            "ease duration-150 transition-opacity absolute text-center -translate-x-1/2 left-1/2 mt-1 select-none",
+            "whitespace-nowrap bg-gray-300 text-black text-xs px-2 pb-0.5 pt-px rounded-xs z-1",
+        ]}>coming soon</div>
       <% end %>
     </div>
     """
@@ -57,7 +63,7 @@ defmodule QuickMathWeb.PageHTML do
 
   def date_of_completion(assigns) do
     ~H"""
-    <div class="underline decoration-wavy underline-offset-[2.5px] cursor-default text-blue-950 decoration-black hover:decoration-blue-950 hover:text-black ease-hover select-none">completed:<time datetime="" class="select-all"> DD/MM/YYYY</time></div>
+    <div class="underline decoration-wavy underline-offset-[2.5px] cursor-default text-blue-950 decoration-black hover:decoration-blue-950 hover:text-black ease-hover select-none">completed:<time datetime="2026-12-17 12:15" class="select-all"> 17/12/2026</time></div>
     """
   end
 end

@@ -7,7 +7,6 @@
       document.getElementById("replay-link").setAttribute("href", `quiz?category=${sessionStorage.getItem("param")}`);
       const template = document.getElementById("result-template");
       const wrapper = document.getElementById("answers-wrapper");
-      // quizData[qNum - 1] = {number: qNum++, question: question.textContent, expected: expected, got: value, answer: +value === expected, seconds: seconds, minutes: minutes, time: timeToString(seconds, minutes)}
 
       let score = 0;
       let totalSeconds = 0;

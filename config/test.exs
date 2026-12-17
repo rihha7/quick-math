@@ -4,14 +4,8 @@ import Config
 # you can enable the server option below.
 config :quick_math, QuickMathWeb.Endpoint,
   http: [ip: {127, 0, 0, 1}, port: 4002],
-  secret_key_base: "5Wa4T5qrk75VCjKjRcaszApvpJdRZ6RrSHpZrBT5D3cD2D4smrB4KBf3A4WHawM6",
+  secret_key_base: System.fetch_env!("TEST_SECRET_KEY_BASE"),
   server: false
-
-# In test we don't send emails
-config :quick_math, QuickMath.Mailer, adapter: Swoosh.Adapters.Test
-
-# Disable swoosh api client as it is only required for production adapters
-config :swoosh, :api_client, false
 
 # Print only warnings and errors during test
 config :logger, level: :warning

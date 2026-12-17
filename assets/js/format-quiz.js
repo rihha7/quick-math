@@ -26,8 +26,6 @@ import { endTimer, timeToString } from "./utils/timer-utils";
       const category = params.get("category");
       footerTopic.textContent = category;
 
-      console.log(instructions)
-
 
       let percent = 1;
 
@@ -80,7 +78,6 @@ import { endTimer, timeToString } from "./utils/timer-utils";
                 : +value;
 
               const [seconds, minutes] = endTimer();
-              console.log(timeToString(seconds, minutes));
 
               answerInput.setAttribute("disabled", "true");
               answerInput.classList.add("cursor-not-allowed");
